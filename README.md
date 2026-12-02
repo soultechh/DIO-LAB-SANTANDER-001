@@ -57,7 +57,7 @@ Antes de iniciar os testes de autenticação, foi realizada a verificação das 
 2. **Descoberta de limitação prática (`HTTP 302 Found`):** Durante os testes iniciais com o módulo `web-form` do Medusa contra `dvwa/login.php`, identificou-se que:
    * A ausência da correspondência exata na mensagem de falha (`DENY-SIGNAL` sensível a maiúsculas/minúsculas) gera **falsos positivos** em todas as tentativas.
    * O endpoint `dvwa/login.php` responde com redirecionamento **`HTTP 302 Found`** tanto em falha quanto em sucesso, cenário no qual o módulo `web-form` do Medusa retorna `error code 302` por esperar resposta direta `HTTP 200 OK`.
-3. **Adaptação do teste:** Diante dessa limitação documentada da ferramenta, o teste de autenticação no formulário web foi validado com uma ferramenta alternativa compatível com o fluxo HTTP `POST` e tratamento de resposta do formulário, confirmando a credencial válida do DVWA.
+3. **Adaptação do teste:** Diante dessa limitação documentada da ferramenta, o teste de autenticação no formulário web foi validado com uma ferramenta alternativa `[HYDRA]` compatível com o fluxo HTTP `POST` e tratamento de resposta do formulário, confirmando a credencial válida do DVWA.
 
 ![Teste de autenticação no formulário web DVWA](images/03-dvwa-web.png)
 
