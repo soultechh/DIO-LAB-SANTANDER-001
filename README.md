@@ -21,7 +21,7 @@ Para garantir o isolamento e evitar qualquer exposição indevida da máquina vu
   * `eth0` (Host-Only): `192.168.56.102` — sem acesso externo à internet, reduzindo a superfície de ataque.
 * **Validação de conectividade:** Teste via `ping -c 4 192.168.56.102` com `0% packet loss` (4 pacotes enviados, 4 recebidos).
 
-!Teste de rede e ping(images/01-rede-ping.png)
+![Teste de rede e ping](images/01-rede-ping.png)
 
 
 ---
@@ -79,7 +79,7 @@ Antes de iniciar os testes de autenticação, foi realizada a verificação das 
 * A diferença entre tentativas concentradas em uma única conta e testes distribuídos em múltiplas contas reforça a importância de monitoramento comportamental no SIEM, além do bloqueio tradicional de conta.
 * Desativar SMBv1 e sessões anônimas elimina boa parte da superfície de exposição em redes internas.
 
-!(images/04-smb-validacao.png)
+![](images/04-smb-validacao.png)
 
 ---
 
