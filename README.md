@@ -79,7 +79,7 @@ Antes de iniciar os testes de autenticação, foi realizada a verificação das 
 * A diferença entre tentativas concentradas em uma única conta e testes distribuídos em múltiplas contas reforça a importância de monitoramento comportamental no SIEM, além do bloqueio tradicional de conta.
 * Desativar SMBv1 e sessões anônimas elimina boa parte da superfície de exposição em redes internas.
 
-[images/04-smb-validacao.png]
+!(images/04-smb-validacao.png)
 
 ---
 
