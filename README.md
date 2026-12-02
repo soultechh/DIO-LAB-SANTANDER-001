@@ -65,22 +65,21 @@ Antes de iniciar os testes de autenticação, foi realizada a verificação das 
 
 ---
 
-## 5. Vetor 3 — Enumeração SMB e Password Spraying (Portas 139/445)
+## 5. Vetor 3 — Auditoria de Serviço SMB e Validação de Acesso (Portas 139/445)
 
-> *Seção em andamento — será atualizada após a conclusão prática do laboratório de SMB e validação com `smbclient`.*
+### Procedimento e Achados
+1. **Análise de configuração do Samba:** Durante a verificação do serviço SMB no alvo (`192.168.56.102`), foram identificadas fragilidades típicas de servidores legados mal configurados:
+   * Execução de versão antiga (**Samba 3.0.20-Debian**) com suporte ativo ao protocolo obsoleto **SMBv1 (`NT1`)**.
+   * Exposição de metadados de contas e compartilhamentos sem autenticação prévia (*Null Session*).
+   * Compartilhamento `//192.168.56.102/tmp` permitindo listagem aberta.
+2. **Tratamento de dados no Linux:** Os registros coletados no laboratório foram filtrados com comandos nativos (`grep`, `cut` e `sort`) para separar contas ativas de contas de sistema desabilitadas.
+3. **Validação manual com `smbclient`:** Após a simulação controlada de verificação de credenciais fracas prevista no laboratório, o acesso aos compartilhamentos foi validado manualmente via `smbclient` (exigindo o parâmetro `client min protocol=NT1` no cliente moderno, o que reforça a necessidade de desativar SMBv1 em produção), confirmando a listagem de diretórios e arquivos.
 
----
+### Aprendizados
+* A diferença entre tentativas concentradas em uma única conta e testes distribuídos em múltiplas contas reforça a importância de monitoramento comportamental no SIEM, além do bloqueio tradicional de conta.
+* Desativar SMBv1 e sessões anônimas elimina boa parte da superfície de exposição em redes internas.
 
-## 6. Detecção (Blue Team) e Recomendações de Mitigação
-
-| Serviço / Vetor | Rastro / Detecção (SOC/SIEM) | Medidas de Mitigação (Hardening) |
-| :--- | :--- | :--- |
-| **FTP (21)** | Rajada de falhas de login no mesmo IP (`/var/log/vsftpd.log` ou `/var/log/auth.log`). | Substituir FTP por **SFTP** (criptografado via SSH), desativar contas padrão e aplicar bloqueio automático de IP (ex.: `Fail2Ban`). |
-| **Web / DVWA (80)** | Alto volume de requisições `POST`/`GET` no endpoint de login (`/var/log/apache2/access.log`). | Implementar **Rate Limiting**, **MFA**, **CAPTCHA** após falhas consecutivas, **tokens Anti-CSRF** e políticas de senhas fortes. |
-| **SMB (139/445)** | Falhas distribuídas em vários usuários a partir de um único IP (`/var/log/samba/` ou Event ID 4625). | Desativar **SMBv1** e sessões anônimas (*Null Sessions*), exigir **SMB Signing**, bloquear portas 139/445 na borda e monitorar *Password Spraying* no SIEM. |
-
-### Impacto de Negócio e Privacidade (LGPD)
-O comprometimento de serviços corporativos por credenciais fracas ou ausência de controle de tentativas viola o dever de adotar medidas técnicas e administrativas de segurança (Art. 46 da **Lei nº 13.709/2018 — LGPD**). Caso haja exposição de dados pessoais em servidores de arquivos (FTP/SMB) ou bancos de dados web, a organização pode ficar sujeita à obrigação de notificação à ANPD e aos titulares (Art. 48), além de sanções administrativas e danos reputacionais.
+[images/04-smb-validacao.png]
 
 ---
 
@@ -92,4 +91,5 @@ O comprometimento de serviços corporativos por credenciais fracas ou ausência 
 └── images/
     ├── 01-rede-ping.png
     ├── 02-ftp-medusa.png
-    └── 03-dvwa-web.png
+    ├── 03-dvwa-web.png
+    └── 04-smb-validacao.png
