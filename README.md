@@ -46,7 +46,6 @@ Antes de iniciar os testes de autenticação, foi realizada a verificação das 
 * O serviço FTP tradicional trafega credenciais em texto claro e, sem mecanismos de bloqueio, aceita múltiplas tentativas consecutivas.
 * A validação manual após o resultado de uma ferramenta automatizada é indispensável para confirmar que não se trata de um falso positivo.
 
-[images/02-ftp-medusa.png]
 ![Ataque de força bruta FTP com Medusa](images/02-ftp-medusa.png)
 
 ---
@@ -60,7 +59,6 @@ Antes de iniciar os testes de autenticação, foi realizada a verificação das 
    * O endpoint `dvwa/login.php` responde com redirecionamento **`HTTP 302 Found`** tanto em falha quanto em sucesso, cenário no qual o módulo `web-form` do Medusa retorna `error code 302` por esperar resposta direta `HTTP 200 OK`.
 3. **Adaptação do teste:** Diante dessa limitação documentada da ferramenta, o teste de autenticação no formulário web foi validado com uma ferramenta alternativa compatível com o fluxo HTTP `POST` e tratamento de resposta do formulário, confirmando a credencial válida do DVWA.
 
-[images/03-dvwa-web.png]
 ![Teste de autenticação no formulário web DVWA](images/03-dvwa-web.png)
 
 ---
@@ -83,7 +81,7 @@ Antes de iniciar os testes de autenticação, foi realizada a verificação das 
 
 ---
 
-## 7. Estrutura do Repositório
+## 6. Estrutura do Repositório
 
 ```text
 .
