@@ -21,7 +21,7 @@ Para garantir o isolamento e evitar qualquer exposição indevida da máquina vu
   * `eth0` (Host-Only): `192.168.56.102` — sem acesso externo à internet, reduzindo a superfície de ataque.
 * **Validação de conectividade:** Teste via `ping -c 4 192.168.56.102` com `0% packet loss` (4 pacotes enviados, 4 recebidos).
 
-![Teste de rede e ping](images/01-rede-ping.png)
+!Teste de rede e ping(images/01-rede-ping.png)
 
 
 ---
